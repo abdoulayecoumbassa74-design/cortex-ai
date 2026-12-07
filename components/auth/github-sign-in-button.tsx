@@ -34,10 +34,11 @@ export function GitHubSignInButton() {
     <div className="flex w-full flex-col gap-3">
       <Button
         type="button"
+        variant="outline"
         onClick={handleSignIn}
         disabled={isLoading}
         aria-busy={isLoading}
-        className="h-11 w-full gap-3 bg-secondary text-secondary-foreground hover:bg-secondary/90"
+        className="h-11 w-full gap-3"
       >
         {isLoading ? (
           <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />

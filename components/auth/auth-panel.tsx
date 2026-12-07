@@ -1,42 +1,70 @@
+'use client'
+
+import { useState } from 'react'
+import { Layers } from 'lucide-react'
+import { AuthForm, type AuthMode } from '@/components/auth/auth-form'
 import { GitHubSignInButton } from '@/components/auth/github-sign-in-button'
 
-export function AuthPanel() {
-  return (
-    <main className="flex min-h-svh w-full flex-col bg-background text-foreground lg:flex-row">
-      <section className="flex flex-col justify-between gap-12 border-b border-border p-6 sm:p-10 lg:w-1/2 lg:border-b-0 lg:border-r lg:p-16">
-        <div className="flex items-center gap-2">
-          <span aria-hidden="true" className="size-2.5 rounded-full bg-primary" />
-          <span className="text-lg font-semibold tracking-tight">Cortex AI</span>
-        </div>
-        <div className="flex max-w-xl flex-col gap-5">
-          <h1 className="text-4xl font-semibold leading-tight tracking-tight text-balance sm:text-5xl">
-            Votre espace de travail IA, prêt en quelques secondes.
-          </h1>
-          <p className="text-base leading-relaxed text-muted-foreground text-pretty">
-            Connectez-vous avec votre compte GitHub pour retrouver vos projets, vos déploiements et
-            vos équipes.
-          </p>
-        </div>
-        <p className="text-sm text-muted-foreground">
-          Cortex AI n&apos;accède qu&apos;aux informations de profil nécessaires à votre connexion.
-        </p>
-      </section>
+const modeCopy: Record<
+  AuthMode,
+  { title: string; switchPrompt: string; switchLabel: string; submitLabel: string }
+> = {
+  'sign-in': {
+    title: 'Bienvenue sur Cortex AI',
+    switchPrompt: 'Pas encore de compte ?',
+    switchLabel: 'Créer un compte',
+    submitLabel: 'Se connecter',
+  },
+  'sign-up': {
+    title: 'Créez votre compte Cortex AI',
+    switchPrompt: 'Vous avez déjà un compte ?',
+    switchLabel: 'Se connecter',
+    submitLabel: 'Créer mon compte',
+  },
+}
 
-      <section className="flex flex-1 items-center justify-center p-6 sm:p-10 lg:p-16">
-        <div className="flex w-full max-w-sm flex-col gap-8">
+export function AuthPanel() {
+  const [mode, setMode] = useState<AuthMode>('sign-in')
+  const copy = modeCopy[mode]
+  const switchMode = () => setMode((current) => (current === 'sign-in' ? 'sign-up' : 'sign-in'))
+
+  return (
+    <main className="flex min-h-svh w-full items-center justify-center bg-background px-6 py-12 text-foreground">
+      <div className="flex w-full max-w-sm flex-col gap-6">
+        <header className="flex flex-col items-center gap-4 text-center">
+          <span className="flex size-10 items-center justify-center rounded-lg border border-border">
+            <Layers className="size-5" aria-hidden="true" />
+          </span>
           <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-semibold tracking-tight">Connexion</h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Utilisez votre compte GitHub pour continuer.
+            <h1 className="text-2xl font-semibold tracking-tight text-balance">{copy.title}</h1>
+            <p className="text-sm text-muted-foreground">
+              {copy.switchPrompt}{' '}
+              <button
+                type="button"
+                onClick={switchMode}
+                className="rounded-sm font-medium text-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {copy.switchLabel}
+              </button>
             </p>
           </div>
-          <GitHubSignInButton />
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            En continuant, vous acceptez que votre compte GitHub soit utilisé pour créer votre profil
-            Cortex AI.
-          </p>
+        </header>
+
+        <AuthForm key={mode} mode={mode} submitLabel={copy.submitLabel} />
+
+        <div className="flex items-center gap-4">
+          <span className="h-px flex-1 bg-border" aria-hidden="true" />
+          <span className="text-sm text-muted-foreground">Ou</span>
+          <span className="h-px flex-1 bg-border" aria-hidden="true" />
         </div>
-      </section>
+
+        <GitHubSignInButton />
+
+        <p className="text-center text-xs leading-relaxed text-muted-foreground text-pretty">
+          En continuant, vous acceptez les conditions d&apos;utilisation et la politique de
+          confidentialité de Cortex AI.
+        </p>
+      </div>
     </main>
   )
 }
