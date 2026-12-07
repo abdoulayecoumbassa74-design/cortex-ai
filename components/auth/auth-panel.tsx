@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { Layers } from 'lucide-react'
 import { AuthForm, type AuthMode } from '@/components/auth/auth-form'
 import { GitHubSignInButton } from '@/components/auth/github-sign-in-button'
@@ -61,8 +62,15 @@ export function AuthPanel() {
         <GitHubSignInButton />
 
         <p className="text-center text-xs leading-relaxed text-muted-foreground text-pretty">
-          En continuant, vous acceptez les conditions d&apos;utilisation et la politique de
-          confidentialité de Cortex AI.
+          En continuant, vous acceptez les{' '}
+          <Link href="/conditions-utilisation" className="text-foreground underline underline-offset-4 hover:text-primary">
+            conditions d&apos;utilisation
+          </Link>{' '}
+          et la{' '}
+          <Link href="/confidentialite" className="text-foreground underline underline-offset-4 hover:text-primary">
+            politique de confidentialité
+          </Link>{' '}
+          de Cortex AI.
         </p>
       </div>
     </main>
